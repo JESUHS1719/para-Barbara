@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>¡Feliz cumpleaños, Bárbara!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --parchment:#F3E9D2;
+    --gold:#D4AF37;
+    --maroon:#51151A;
+    --dark:#1C1B18;
+    --cream:#FFF8E1;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Montserrat", Arial, sans-serif;
+    background:
+      radial-gradient(ellipse at 10% 10%, rgba(212,175,55,0.06), transparent 10%),
+      linear-gradient(180deg,#0b0b0b 0%, #131212 40%, #0b0b0b 100%);
+    color:var(--dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .card{
+    width:100%;
+    max-width:900px;
+    background: linear-gradient(180deg,var(--parchment), #efe3c1 60%);
+    border-radius:18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 2px 10px rgba(255,255,255,0.2);
+    padding:34px;
+    position:relative;
+    overflow:hidden;
+    border: 4px solid rgba(0,0,0,0.12);
+  }
+
+  h1{
+    margin:0;
+    font-family:"Cinzel", serif;
+    font-size:36px;
+    color:var(--maroon);
+    text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+  }
+
+  .lead{
+    font-size:14px;
+    color:#333;
+    margin-top:6px;
+  }
+
+  .drawing{
+    width:170px;
+    border-radius:14px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    margin:12px 0;
+  }
+
+  .message{
+    margin-top:18px;
+    padding:22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.12));
+    border-radius:12px;
+  }
+
+  .greeting{
+    font-family:"Cinzel", serif;
+    font-size:28px;
+    margin-bottom:10px;
+  }
+  .body-text{
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  .signature{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:10px;
+  }
+  .wand{
+    width:44px;
+    height:8px;
+    border-radius:8px;
+    background: linear-gradient(90deg,#6b3b1f, #2b160d);
+    cursor:pointer;
+    box-shadow:0 4px 8px rgba(0,0,0,0.4);
+  }
+
+  .btn{
+    margin-top:14px;
+    padding:8px 14px;
+    border-radius:10px;
+    border:none;
+    background:var(--maroon);
+    color:var(--cream);
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  }
+
+  /* Estrellas mágicas */
+  .stars{
+    position:absolute;
+    inset:auto 0 0 0;
+    height:200px;
+    pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 6px rgba(212,175,55,0.9);
+    animation: floatStar 6s linear infinite;
+  }
+  @keyframes floatStar{
+    0%{transform: translateY(0) scale(0.7); opacity:0.95}
+    50%{transform: translateY(-40px) scale(1.15); opacity:0.6}
+    100%{transform: translateY(0) scale(0.85); opacity:0.95}
+  }
+
+  /* Chispa de hechizo */
+  .sparkles{
+    position:fixed;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 8px rgba(212,175,55,0.9);
+    opacity:0;
+    animation: sparkle 700ms linear forwards;
+  }
+  @keyframes sparkle{
+    0%{transform:scale(0.2); opacity:1}
+    100%{transform:scale(3) translateY(-30px); opacity:0}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- 🎵 Música -->
+<audio id="music" autoplay loop>
+  <audio id="musica-fondo" src="musica" loop preload="auto" autoplay></audio>
+
+</audio>
+
+<div class="card">
+
+  <h1>¡Feliz cumpleaños, Bárbara!</h1>
+  <p class="lead">Que la magia te acompañe hoy y siempre ✨</p>
+
+  <!-- Dibujo de Harry Potter -->
+  <img class="drawing" src="https://i.pinimg.com/originals/92/8b/d3/928bd3e137d9c33b9a4ae38899c4cdb9.jpg">
+
+  <div class="message">
+
+    <p class="greeting">Querida Bárbara,</p>
+
+    <p class="body-text">
+      Hoy el mundo mágico celebra tu día.  
+      Que este nuevo año esté lleno de aventuras, alegría y momentos tan brillantes como la luz de un hechizo “Lumos”.  
+      Eres una persona increíble, especial y llena de magia.  
+      Te deseo un cumpleaños maravilloso y encantado.  
+      🎉✨
+    </p>
+
+    <div class="signature">
+      <div class="wand" id="wand"></div>
+      <div>
+        <strong>Con cariño,</strong><br>
+        <span style="font-size:13px;color:#444">Jesús</span>
+      </div>
+    </div>
+
+    <button class="btn" id="btn-sorpresa">¡Lanzar hechizo!</button>
+
+    <div class="stars"></div>
+
+  </div>
+</div>
+
+<script>
+  // Música: intentar reproducir por si el navegador la bloquea
+  const music = document.getElementById("music");
+  music.volume = 0.6;
+
+  document.body.addEventListener("click", () => {
+    music.play().catch(()=>{});
+  });
+
+  // Estrellas
+  const starsContainer = document.querySelector('.stars');
+  for(let i=0;i<18;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 4 + Math.random()*8;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random()*100 + '%';
+    s.style.bottom = (10 + Math.random()*40) + 'px';
+    s.style.animationDuration = (4 + Math.random()*6) + 's';
+    starsContainer.appendChild(s);
+  }
+
+  // Chispas al lanzar hechizo
+  function lanzarHechizo(x,y){
+    for(let i=0;i<8;i++){
+      const sp = document.createElement('div');
+      sp.className = 'sparkles';
+      sp.style.left = (x + (Math.random()*40-20)) + 'px';
+      sp.style.top = (y + (Math.random()*40-20)) + 'px';
+      document.body.appendChild(sp);
+      setTimeout(()=> sp.remove(), 700);
+    }
+  }
+
+  document.getElementById('btn-sorpresa').addEventListener('click', ()=>{
+    lanzarHechizo(window.innerWidth/2, window.innerHeight/2);
+  });
+
+  document.getElementById('wand').addEventListener('click', (e)=>{
+    lanzarHechizo(e.clientX, e.clientY);
+  });
+</script>
+
+</body>
+</html>
